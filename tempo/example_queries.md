@@ -29,8 +29,7 @@ with
             timestamp,
             number,
             timestamp_millis,
-            lead(timestamp_millis) over (order by timestamp_millis desc) as prev_timestamp,
-            (timestamp_millis - prev_timestamp) / pow(10,3) as block_time_seconds,
+            (timestamp_millis - lead(timestamp_millis) over (order by timestamp_millis desc)) / 1000 as block_time_seconds
         from tempo_andantino.raw.blocks
     )
 
